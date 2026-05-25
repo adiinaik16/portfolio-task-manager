@@ -60,12 +60,37 @@ function Portfolio() {
         </div>
 
         <div className="portfolio-section">
-          <h2>Contact</h2>
+  <h2>Contact</h2>
 
-          <p>Email: adityanaik243@gmail.com</p>
-          <p>GitHub: https://github.com/adiinaik16</p>
-          <p>LinkedIn: https://www.linkedin.com/in/aditya-naik-a7a40b313</p>
-        </div>
+  <p>
+    Email:{" "}
+    <a href="mailto:adityanaik243@gmail.com" target="_blank" rel="noreferrer">
+      adityanaik243@gmail.com
+    </a>
+  </p>
+
+  <p>
+    GitHub:{" "}
+    <a
+      href="https://github.com/adiinaik16"
+      target="_blank"
+      rel="noreferrer"
+    >
+      github.com/adiinaik16
+    </a>
+  </p>
+
+  <p>
+    LinkedIn:{" "}
+    <a
+      href="https://www.linkedin.com/in/aditya-naik-a7a40b313"
+      target="_blank"
+      rel="noreferrer"
+    >
+      linkedin.com/in/aditya-naik-a7a40b313
+    </a>
+  </p>
+</div>
       </div>
     </div>
   );
