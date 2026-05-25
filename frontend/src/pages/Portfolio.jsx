@@ -62,9 +62,9 @@ function Portfolio() {
         <div className="portfolio-section">
           <h2>Contact</h2>
 
-          <p>Email: yourmail@gmail.com</p>
-          <p>GitHub: github.com/yourprofile</p>
-          <p>LinkedIn: linkedin.com/in/yourprofile</p>
+          <p>Email: adityanaik243@gmail.com</p>
+          <p>GitHub: https://github.com/adiinaik16</p>
+          <p>LinkedIn: https://www.linkedin.com/in/aditya-naik-a7a40b313</p>
         </div>
       </div>
     </div>
