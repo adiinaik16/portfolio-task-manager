@@ -49,9 +49,15 @@ function Dashboard() {
 
 const markComplete = async (id) => {
   try {
+    const token = localStorage.getItem("token");
+
+    const taskToUpdate = tasks.find((task) => task._id === id);
+
     await API.put(
       `/tasks/${id}`,
       {
+        title: taskToUpdate.title,
+        description: taskToUpdate.description,
         status: "Completed",
       },
       {
@@ -64,9 +70,10 @@ const markComplete = async (id) => {
     fetchTasks();
 
   } catch (error) {
-    console.log(error);
+    console.log(error.response?.data);
   }
 };
+
 
 
   const handleChange = (e) => {
@@ -99,45 +106,68 @@ const markComplete = async (id) => {
   };
 
   return (
-    <div className="page-container">
+  <div className="page-container">
+    <div className="dashboard-header">
       <h1>Welcome {user?.name}</h1>
 
-      <form className="task-form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="title"
-          placeholder="Task title"
-          value={formData.title}
-          onChange={handleChange}
-        />
+      <div className="stats-grid">
+        <div className="stat-card">
+          <h2>{tasks.length}</h2>
+          <p>Total Tasks</p>
+        </div>
 
-        <input
-          type="text"
-          name="description"
-          placeholder="Task description"
-          value={formData.description}
-          onChange={handleChange}
-        />
+        <div className="stat-card">
+          <h2>
+            {tasks.filter((task) => task.status === "Completed").length}
+          </h2>
+          <p>Completed</p>
+        </div>
 
-        <button type="submit">Add Task</button>
-      </form>
-
-     <div className="task-grid">
-  {tasks.length === 0 ? (
-    <p>No tasks available</p>
-  ) : (
-    tasks.map((task) => (
-      <TaskCard
-        key={task._id}
-        task={task}
-        onDelete={deleteTask}
-        onComplete={markComplete}
-      />
-    ))
-  )}
-</div>
+        <div className="stat-card">
+          <h2>
+            {tasks.filter((task) => task.status !== "Completed").length}
+          </h2>
+          <p>Pending</p>
+        </div>
+      </div>
     </div>
-  );
+
+    <form className="task-form" onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="title"
+        placeholder="Task title"
+        value={formData.title}
+        onChange={handleChange}
+      />
+
+      <input
+        type="text"
+        name="description"
+        placeholder="Task description"
+        value={formData.description}
+        onChange={handleChange}
+      />
+
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div className="task-grid">
+      {tasks.length === 0 ? (
+        <p>No tasks available</p>
+      ) : (
+        tasks.map((task) => (
+          <TaskCard
+            key={task._id}
+            task={task}
+            onDelete={deleteTask}
+            onComplete={markComplete}
+          />
+        ))
+      )}
+    </div>
+  </div>
+);
 }
 
 export default Dashboard;

@@ -1,10 +1,21 @@
 function TaskCard({ task, onDelete, onComplete }) {
   return (
     <div className="task-card">
-      <h3>{task.title}</h3>
-      <p>{task.description}</p>
+      <div className="task-header">
+        <h3>⚡ {task.title}</h3>
+      </div>
 
-      <span>{task.status}</span>
+      <p className="task-description">{task.description}</p>
+
+      <span
+        className={
+          task.status === "Completed"
+            ? "status-complete"
+            : "status-pending"
+        }
+      >
+        {task.status}
+      </span>
 
       <div className="task-actions">
         {task.status !== "Completed" && (
